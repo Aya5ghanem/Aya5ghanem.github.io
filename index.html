@@ -60,7 +60,7 @@ nav{flex-wrap:wrap;gap:10px}nav .r{display:flex;align-items:center;flex-wrap:wra
 .facts{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;align-self:start}.facts div{margin-bottom:12px}.facts div:last-child{margin-bottom:0}.facts small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}.facts b{font-weight:600}
 .pnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}.pnav a{color:var(--accent);font-weight:600;text-decoration:none}
 .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px}.stat b{display:block;font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}.stat span{color:var(--muted);font-size:.85rem}
-.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;margin-bottom:26px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;margin-bottom:26px}.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .vlinks{display:flex;gap:18px;flex-wrap:wrap}.vlinks .vlink{margin-top:8px}
 .btn.s{display:inline-block}
 footer{text-align:center;color:var(--muted);padding:30px 0;font-size:.85rem;border-top:1px solid var(--line)}
@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--muted);padding:30px 0;font-size:.85rem;bord
 <h2>About</h2>
 <p style="color:var(--muted);max-width:680px">Game programming instructor with hands-on experience in Unity and C#. I’ve taught 60+ students through practical game projects, and I build games covering VR, multiplayer networking, enemy AI, and gameplay systems.</p>
 <div class="stats"><div class="stat"><b>60+</b><span>students taught through practical game projects</span></div><div class="stat"><b>3</b><span>games: VR, multiplayer &amp; action-adventure</span></div></div>
-<div class="skills"><span>Unity 3D</span><span>C#</span><span>Gameplay Programming</span><span>AI Behaviors</span><span>NavMesh</span><span>VR</span><span>XR Interaction Toolkit</span><span>Photon PUN</span><span>GitHub</span><span>Visual Studio</span></div>
+<div class="skills"><span>Unity 3D</span><span>C#</span><span>Gameplay Programming</span><span>AI Behaviors</span><span>NavMesh</span><span>VR / AR</span><span>XR Interaction Toolkit</span><span>Photon PUN</span><span>GitHub</span><span>Visual Studio</span></div>
 </section>
 
 <section id="projects">
@@ -133,23 +133,23 @@ document.querySelectorAll(".cvbtn").forEach(function(b){b.addEventListener("clic
 <script>
 (function(){
 var W="https://aya-ghanem4.webnode.page/";
-var LINKS={linkedin:"",github:"",itch:""}; // <-- fill in your profile URLs (leave "" to hide)
+var LINKS={linkedin:"",github:"https://github.com/Aya5ghanem",itch:""}; // <-- fill in your profile URLs (leave "" to hide)
 var P={
 "multiplayer-shooter":{t:"Multiplayer Shooter Game",s:"Downtown Mayhem",role:"Game Programmer",date:"Jun 2, 2026",genre:"Multiplayer Shooter",plat:"PC",eng:"Unity3D, C#, Photon PUN",
  d:"A simple multiplayer shooter where players join the same room, compete against each other, and try to score the highest number of eliminations.",
  hl:["Find Room and Create Room lobby flow","Networked player interactions with Photon PUN","Multiplayer gameplay in a shared room","Score based on eliminations"],
  v:"https://youtu.be/0lJlP7In57g",vl:"Watch the demo video",
- me:"",ch:[],repo:""},
+ me:"As the game programmer, I built the multiplayer flow in Unity and C# using Photon PUN: the Find Room / Create Room lobby, joining players into a shared room, networked player interactions, and the elimination-based scoring.",ch:[],repo:""},
 "little-adventure":{t:"Little Adventure",s:"3D action-adventure game",role:"Solo Developer",date:"Dec 1, 2024",genre:"3D Action-Adventure",plat:"PC",eng:"Unity3D, C#",
  d:"A 3D action-adventure game where players fight enemies and collect coins while facing progressively increasing difficulty.",
  hl:["Player movement and gameplay mechanics","Enemy AI (chasing and attacking)","Coin collection and scoring system","Difficulty progression"],
  v:"https://youtu.be/0lejwoqKIF0",vl:"Watch the demo video",
- me:"",ch:[],repo:""},
+ me:"I designed and developed this game on my own in Unity and C#: player movement and mechanics, enemy AI that chases and attacks, the coin collection and scoring system, and the difficulty progression.",ch:[],repo:""},
 "golden-chemistry":{t:"Golden Chemistry",s:"Educational VR chemistry lab",role:"Game Programmer",date:"Jun 20, 2023",genre:"Educational · VR",plat:"VR",eng:"Unity, C#, VR, XR Interaction Toolkit",
  d:"An educational VR chemistry lab for primary school students, developed with Unity and C#. Students explore chemistry hands-on in a virtual lab instead of reading it from a book.",
  hl:["Interactive periodic table","Chemical equations","Chemistry tools to use in the lab","Portal system for collecting experiment items","Built with a team using Agile methodologies"],
  v:"https://youtu.be/0D7wz6n6icQ",vl:"Watch the demo video",
- me:"",ch:[],repo:""}
+ me:"As a game programmer in an Agile team, I worked on the VR gameplay in Unity and C# with the XR Interaction Toolkit: the interactive periodic table, chemical equations, lab tools, and the portal system for collecting experiment items.",ch:[],repo:""}
 };
 var K=Object.keys(P),home=document.getElementById("home"),box=document.getElementById("proj"),T0=document.title;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -159,8 +159,11 @@ function render(k){
  box.appendChild(el("h1",null,p.t));box.appendChild(el("p","sub",p.s));
  var im=document.querySelector('.card[data-k="'+k+'"] img');
  var vm=(p.v||"").match(/(?:youtu\.be\/|v=)([\w-]{11})/);
- if(vm){var w=el("div","vid"),f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+vm[1]+"?rel=0";f.title=p.t+" demo video";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;f.loading="lazy";f.referrerPolicy="strict-origin-when-cross-origin";w.appendChild(f);box.appendChild(w)}
- else if(im){var w2=el("div","pimg"),g=document.createElement("img");g.src=im.src;g.alt=p.t;w2.appendChild(g);box.appendChild(w2)}
+ function ytFrame(w){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+vm[1]+"?rel=0";f.title=p.t+" demo video";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;f.loading="lazy";f.referrerPolicy="strict-origin-when-cross-origin";w.appendChild(f)}
+ var w=el("div","vid"),vd=document.createElement("video");
+ vd.controls=true;vd.preload="metadata";vd.playsInline=true;if(im)vd.poster=im.src;vd.src="videos/"+k+".mp4";
+ vd.addEventListener("error",function(){w.textContent="";if(vm){ytFrame(w)}else{w.remove();if(im){var w2=el("div","pimg"),g=document.createElement("img");g.src=im.src;g.alt=p.t;w2.appendChild(g);back.after(w2)}}});
+ w.appendChild(vd);box.appendChild(w);
  var c=el("div","pcols"),l=el("div"),r=el("div","facts");
  l.appendChild(el("h2",null,"About the project"));l.appendChild(el("p",null,p.d));
  l.appendChild(el("h2",null,"Key features"));var u=el("ul","hl");p.hl.forEach(function(x){u.appendChild(el("li",null,x))});l.appendChild(u);
